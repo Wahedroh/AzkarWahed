@@ -1,4 +1,3 @@
-@font-face { font-family: "Naskh"; src: url("/fonts/noto-naskh-arabic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Quran"; src: url("/fonts/amiri-quran.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Looped"; src: url("/fonts/plex-looped-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Looped"; src: url("/fonts/plex-looped-thai-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0E00-0E7F, U+200C-200D, U+25CC; }
@@ -79,11 +78,10 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 }
 .arabic {
   max-width: 21em; text-align: center; text-wrap: pretty;
-  font-family: "Naskh", "Noto Naskh Arabic", "Geeza Pro", serif;
-  font-size: var(--size, 32px); line-height: 2;
+  font-family: "Quran", "Geeza Pro", serif;
+  font-size: var(--size, 32px); line-height: 1.95;
 }
 .surah + .surah { margin-top: .6em; }
-.surah { font-family: "Quran", "Naskh", serif; line-height: 1.95; }
 .basmala { display: block; font-size: .8em; color: var(--muted); }
 
 /* จำนวนครั้ง ในดาวแปดแฉก */

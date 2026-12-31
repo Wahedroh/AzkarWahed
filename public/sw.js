@@ -1,7 +1,7 @@
-const CACHE = 'azkar-v1';
+const CACHE = 'azkar-v2';
 const FILES = [
   '/', '/style.css', '/app.js', '/data/azkar.json', '/manifest.webmanifest', '/icons/icon.svg',
-  '/fonts/noto-naskh-arabic.woff2', '/fonts/amiri-quran.woff2',
+  '/fonts/amiri-quran.woff2',
   '/fonts/plex-looped-latin-400.woff2', '/fonts/plex-looped-thai-400.woff2',
   '/fonts/plex-looped-latin-600.woff2', '/fonts/plex-looped-thai-600.woff2',
 ];
