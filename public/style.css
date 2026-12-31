@@ -5,7 +5,7 @@
 @font-face { font-family: "Looped"; src: url("/fonts/plex-looped-thai-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0E00-0E7F, U+200C-200D, U+25CC; }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f8faf9;
   --panel: #ffffff;
   --ink: #10202f;
@@ -17,18 +17,17 @@
 }
 :root[data-session="evening"] { --accent: #6b3f7f; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1a26;
-    --panel: #162534;
-    --ink: #eef3f5;
-    --muted: #a3b3bf;
-    --line: #2b3d4d;
-    --on-accent: #0e1a26;
-    --accent: #f0a95b;
-  }
-  :root[data-session="evening"] { --accent: #cda5df; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1a26;
+  --panel: #162534;
+  --ink: #eef3f5;
+  --muted: #a3b3bf;
+  --line: #2b3d4d;
+  --on-accent: #0e1a26;
+  --accent: #f0a95b;
 }
+:root[data-theme="dark"][data-session="evening"] { --accent: #cda5df; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -60,6 +59,8 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 .icon:active { opacity: .6; }
 .icon:disabled { opacity: .3; cursor: default; }
 @media (hover: hover) { .icon:not(:disabled):hover, .tabs button[aria-pressed="false"]:hover { color: var(--ink); } }
+#theme { position: absolute; left: calc(12px + env(safe-area-inset-left, 0px)); }
+:root[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
 #open-reminder { position: absolute; right: calc(12px + env(safe-area-inset-right, 0px)); }
 #open-reminder.on { color: var(--accent); }
 #open-reminder.on path:first-child { fill: currentColor; }
