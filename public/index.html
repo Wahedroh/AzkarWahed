@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Azkar เช้า–บ่าย</title>
+  <meta name="description" content="อ่าน Azkar เช้าและบ่าย ทีละบท พร้อมแจ้งเตือน">
+  <meta name="theme-color" content="#f8faf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1a26" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Azkar">
+  <link rel="preload" href="/fonts/noto-naskh-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1 class="sr-only">Azkar เช้าและบ่าย</h1>
+
+  <header class="bar top">
+    <div class="tabs" role="group" aria-label="เลือกช่วงเวลา">
+      <button type="button" data-session="morning" aria-pressed="false">เช้า</button>
+      <button type="button" data-session="evening" aria-pressed="false">บ่าย</button>
+    </div>
+    <button type="button" class="icon" id="open-reminder" aria-label="ตั้งเวลาแจ้งเตือน">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    </button>
+  </header>
+
+  <main id="reader" tabindex="0" aria-label="บทอ่าน"></main>
+
+  <nav class="bar bottom" aria-label="เลื่อนบท">
+    <button type="button" class="icon" id="prev" aria-label="บทก่อนหน้า">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <p id="position" aria-live="polite"></p>
+    <button type="button" class="icon" id="next" aria-label="บทถัดไป">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </nav>
+
+  <dialog id="reminder" aria-labelledby="reminder-title">
+    <form id="reminder-form" novalidate>
+      <h2 id="reminder-title">แจ้งเตือน</h2>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="morning-on" checked><span>เช้า</span></label>
+        <input type="time" id="morning-time" value="05:30" aria-label="เวลาแจ้งเตือนเช้า">
+      </div>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="evening-on" checked><span>บ่าย</span></label>
+        <input type="time" id="evening-time" value="16:00" aria-label="เวลาแจ้งเตือนบ่าย">
+      </div>
+      <p id="reminder-status" role="status"></p>
+      <div class="actions">
+        <button type="button" id="close-reminder">ปิด</button>
+        <button type="submit" class="primary" id="save-reminder">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
